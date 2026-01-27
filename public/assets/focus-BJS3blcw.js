@@ -1,0 +1,1 @@
+import{_ as e}from"./index-o2NdzJ7v.js";import{c as s,o as t,e as c}from"./vue-GCUhNoYU.js";import"./mars3d-vendor-CAPNEMXm.js";const r={},n={class:"focus-container"};function a(f,o){return t(),s("div",n,o[0]||(o[0]=[c("div",{class:"focus-title"},"对焦",-1)]))}const l=e(r,[["render",a]]);export{l as default};
