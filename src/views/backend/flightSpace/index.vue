@@ -54,11 +54,28 @@
 
         <!-- 机舱直播 -->
         <CabinPop />
+
+        <!-- 虚拟座舱 -->
+        <Cockpit ref="cockpitRef" />
+
+        <!-- 虚拟座舱入口按钮 -->
+        <div class="cockpit-entry" v-if="!aerodromeSetting">
+            <el-tooltip content="打开虚拟座舱" placement="left">
+                <el-button
+                    type="primary"
+                    :icon="Monitor"
+                    circle
+                    size="large"
+                    @click="openCockpit"
+                />
+            </el-tooltip>
+        </div>
     </div>
 </template>
 
 <script setup lang="ts">
 import { provide, ref, watch, reactive, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { Monitor } from '@element-plus/icons-vue'
 import LeftTabs from './components/left-tabs.vue'
 import RightAerodrome from './components/right-aerodrome.vue'
 import RightMediaLibrary from './components/right-media-library.vue'
@@ -78,6 +95,7 @@ import AddProject from './project/add.vue'
 import AddAssignment1 from './components/add-assignment1.vue'
 import CabinPop from './components/cabinPop.vue'
 import DronePop from './components/dronePop.vue'
+import Cockpit from './cockpit/index.vue'
 import { useRoute } from 'vue-router'
 import ShipBaseInfo from './components/ship-base-info.vue'
 import { useMqttStore } from '/@/stores/mqtt'
@@ -228,6 +246,16 @@ watch(executingDroneCount, (newVal: number) => {
 })
 
 const leftTabs = ref()
+
+// 虚拟座舱引用
+const cockpitRef = ref()
+
+// 打开虚拟座舱
+const openCockpit = () => {
+    if (cockpitRef.value) {
+        cockpitRef.value.openCockpit()
+    }
+}
 
 // 出现通知
 const showElNotification = () => {
@@ -400,5 +428,12 @@ onUnmounted(() => {
         opacity: 0;
         transform: translateX(20px);
     }
+}
+
+.cockpit-entry {
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    z-index: 99;
 }
 </style>
